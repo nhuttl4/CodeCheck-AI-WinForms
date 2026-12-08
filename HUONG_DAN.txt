@@ -1,0 +1,75 @@
+﻿CODECHECK V3 SQL  |  OLLAMA TRÊN MÁY  |  WINFORMS .NET 8
+
+1. CHẠY LẦN ĐẦU
+
+• Giải nén vào thư mục mới. Đọc README.md để xem hướng dẫn đầy đủ.
+• Cài Ollama từ https://ollama.com/download/windows rồi mở Ollama.
+• Chạy 01_TaiMoHinh.cmd một lần để tải qwen2.5-coder:3b (khoảng 1,9 GB).
+• Cài .NET 8 SDK, .NET Desktop Runtime 8 x64 và SQL Server nếu chưa có.
+• Chạy 02_Chay_CodeCheck.cmd hoặc mở KiemTraCodeAI.sln và nhấn F5.
+• Tại Cấu hình CSDL, dùng đúng máy chủ SQL của bạn, ví dụ localhost,
+  cơ sở dữ liệu CodeCheckDB và phương thức xác thực như trong SSMS.
+  Chọn Kiểm tra kết nối rồi Lưu và kết nối. Có thể tận dụng CSDL cũ.
+• Sau khi đăng nhập, mở Cấu hình AI, chọn Mô hình đã cài, bấm Kiểm tra kết nối
+  rồi Lưu cấu hình. Mở Kiểm tra mã, dán mã và bấm Kiểm tra với AI.
+• Kết quả ghi Ollama khi mô hình trả lời. Nếu hiện Cục bộ, xem lý do chuyển
+  sang bộ kiểm tra cú pháp. Dữ liệu lịch sử được lưu trong SQL Server.
+• Mô hình được giữ trong bộ nhớ 30 phút và nạp sẵn khi mở Kiểm tra mã, nên chỉ lần
+  đầu sau khi mở Ollama là chậm hơn. Thời gian mỗi lần kiểm tra hiện cuối dòng kết quả.
+  Nếu AI vẫn chậm, xem mục Xử lý sự cố trong README.md.
+• Chạy 03_KiemThu.cmd để kiểm thử hoặc 04_Xuat_ChayThu.cmd để tạo bản EXE.
+
+2. ĐĂNG NHẬP HOẶC TẠO TÀI KHOẢN
+
+Tài khoản demo có ba cách đăng nhập. Chỉ nhập một trong ba giá trị bên dưới.
+   Tên đăng nhập    CodeCheck1
+   Email            demo@example.com
+   Số điện thoại    0900000001
+   Mật khẩu         Demo@123
+Hai tài khoản mẫu khác: SinhVien01 / Sinhvien@01 và GiangVien1 / Giangvien@1.
+
+Bạn cũng có thể bấm Đăng ký để tạo tài khoản riêng.
+• Tên đăng nhập dài 6–20 ký tự, chỉ dùng chữ cái và số, có ít nhất một chữ hoa
+  và một chữ số. Cho phép chữ thường. Tên đăng nhập và email không phân biệt hoa thường.
+• Nhập email hợp lệ và số điện thoại 10 chữ số bắt đầu bằng 0.
+  Đầu số +84 được quy đổi sang 0. Cả ba định danh phải duy nhất.
+• Mật khẩu dài 8–128 ký tự, có chữ, số và ký tự đặc biệt như !, @, #.
+  Mật khẩu xác nhận phải khớp. Không dùng mật khẩu cá nhân quan trọng cho bản demo.
+• Tài khoản được lưu ngay khi đăng ký thành công vào bảng dbo.Users của SQL Server.
+  Mật khẩu được băm PBKDF2 cùng muối riêng cho mỗi tài khoản, không lưu mật khẩu
+  gốc. Tên đăng nhập, email và số điện thoại được ràng buộc duy nhất bởi CSDL.
+• Đóng ứng dụng, mở lại vẫn đăng nhập được. Tài khoản trong accounts.json của bản V3
+  trước không tự chuyển sang SQL Server. Hãy đăng ký lại hoặc dùng tài khoản mẫu.
+• Lịch sử kiểm tra được lưu lâu dài trong SQL Server, tách riêng theo tài khoản.
+
+3. KIỂM TRA MÃ TỪ BÊN NGOÀI
+
+1) Vào Kiểm tra mã. Dùng Dán mã, Ctrl + V hoặc Mở tệp. Ứng dụng đọc tệp văn bản,
+   ưu tiên UTF-8, tối đa 100.000 ký tự mỗi lần. Không thực thi mã được nhập.
+2) Khi mở tệp hoặc dán mã mới, ứng dụng nhận diện lại ngôn ngữ từ nội dung và
+   đuôi tệp. Khi chọn nhầm C++ nhưng mã có dấu hiệu rõ của C# như using System;,
+   ứng dụng sẽ chuyển sang C# trước khi kiểm tra. Nếu mã khó nhận diện, chọn
+   ngôn ngữ trong danh sách. Hỗ trợ UTF-8 và UTF-16/32 có BOM.
+3) Bấm Kiểm tra cục bộ để phân tích ngay trên máy. Có thể dùng ngay cả khi chưa cài Ollama.
+4) Xem bảng Dòng, Vấn đề, Nguyên nhân, Đề xuất sửa. Nhấp đúp dòng lỗi để tìm
+   vị trí trong mã gốc. Nhiều thông báo có thể bắt nguồn từ cùng một lỗi.
+5) Mã đề xuất nằm bên phải. Bấm Sao chép để lấy bản sửa. Nếu còn vấn đề,
+   nhãn Sửa một phần nhắc bạn xem lại kết quả. Nếu không có bản sửa đáng tin cậy,
+   ứng dụng giải thích trong khung bên phải và tắt nút Sao chép. Tệp gốc giữ nguyên.
+6) Vào Lịch sử để tìm theo tệp, ngôn ngữ hoặc nội dung. Chọn Xem chi tiết
+   hoặc nhấp đúp một dòng. Nút Xóa đã chọn yêu cầu xác nhận.
+
+4. PHẠM VI KIỂM TRA CỤC BỘ
+
+Bản Windows x64 có 26 lựa chọn bộ phân tích cú pháp.
+C, C++, C#, Python, Java, JavaScript, TypeScript, TSX, PHP, Go, Rust, Ruby, Bash,
+HTML, CSS, JSON, Scala, Julia, OCaml, Haskell, Agda, Verilog, QL, Razor, Swift, TOML.
+
+Với C#, Roslyn kiểm tra cú pháp và một số lỗi kiểu dữ liệu ngay trên máy.
+Trình phân tích nhận biết lỗi cú pháp và áp dụng một số quy tắc bổ sung, ví dụ
+thiếu dấu kết thúc, thiếu dấu hai chấm Python, nguy cơ truy cập quá giới hạn
+mảng, khởi tạo sai giá trị lớn nhất với mảng toàn số âm. Mỗi ngôn ngữ có mức
+hỗ trợ khác nhau. Bản vá cục bộ được phân tích cú pháp lại trước khi hiện.
+Đây là gợi ý. Hãy biên dịch, chạy và kiểm thử trong môi trường của dự án.
+“Chưa thấy lỗi” không chứng minh chương trình chạy đúng. Với ngôn ngữ chưa hỗ trợ
+hoặc chưa nhận diện được, chương trình báo chưa kiểm tra và không lưu kết quả giả.

@@ -1,0 +1,15 @@
+.vs/
+**/bin/
+**/obj/
+ChayThu/
+*.suo
+*.user
+*.bak
+*.mdf
+*.ldf
+*.pfx
+.env
+.env.*
+settings.json
+accounts.json
+*.log

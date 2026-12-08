@@ -1,0 +1,25 @@
+@echo off
+setlocal
+chcp 65001 >nul
+pushd "%~dp0" || exit /b 1
+where dotnet.exe >nul 2>&1
+if errorlevel 1 goto missing
+dotnet --list-sdks | findstr /R /C:"^[0-9]" >nul
+if errorlevel 1 goto missing
+goto start
+:missing
+echo Cần cài .NET 8 SDK x64 trên Windows. https://dotnet.microsoft.com/download/dotnet/8.0
+goto fail
+:start
+
+echo Đang khôi phục thư viện và biên dịch CodeCheck...
+dotnet run --project "KiemTraCodeAI\KiemTraCodeAI.csproj" -c Release
+if errorlevel 1 goto fail
+popd
+exit /b 0
+:fail
+echo.
+echo Không hoàn tất. Xem thông báo phía trên và hướng dẫn trong README.md.
+popd
+pause
+exit /b 1
